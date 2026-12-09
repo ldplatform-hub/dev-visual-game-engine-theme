@@ -1,0 +1,55 @@
+{
+  "name": "底座安装工作流",
+  "version": 1,
+  "steps": [
+    {
+      "id": "install-ollama",
+      "name": "装本地模型底座",
+      "run": "ollama serve",
+      "check": "curl -s http://127.0.0.1:11434/api/tags",
+      "fail": "停。Ollama 不在，后面的步骤都不能开始。"
+    },
+    {
+      "id": "pull-model",
+      "name": "拉模型",
+      "run": "ollama pull qwen2.5-coder:7b",
+      "check": "ollama list",
+      "fail": "改用 fallback 模型 qwen2.5-coder:3b。"
+    },
+    {
+      "id": "allow-origin",
+      "name": "放行页面来源",
+      "run": "export OLLAMA_ORIGINS=\"http://localhost:3000,http://127.0.0.1:3000\"",
+      "check": "页面 fetch /api/tags 返回 200",
+      "fail": "改用本地代理转发，不开全局放行。"
+    },
+    {
+      "id": "load-agents",
+      "name": "装载 Agent 注册表",
+      "run": "读取 runtime/agents.json",
+      "check": "每个 agent 都有 boundary 文件且文件存在",
+      "fail": "缺 boundary 的 agent 不装载，报错。"
+    },
+    {
+      "id": "mount-map",
+      "name": "挂地图",
+      "run": "加载 openrt 地图层",
+      "check": "建筑、兵种、国家队颜色能渲染",
+      "fail": "国家队未分配的建筑显示灰色占位，不隐藏。"
+    },
+    {
+      "id": "start-bridge",
+      "name": "起桥接",
+      "run": "启动 bridge-sync",
+      "check": "两端各写入一条测试条目，能互相看到",
+      "fail": "停。桥接不通就不要放用户进去操作。"
+    },
+    {
+      "id": "notion-link",
+      "name": "连 Notion 备份",
+      "run": "绑定需求页与集成库",
+      "check": "写入一条测试段落，能读回",
+      "fail": "降级为本地 markdown 备份，并在界面提示。"
+    }
+  ]
+}

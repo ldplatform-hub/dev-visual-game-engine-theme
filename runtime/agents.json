@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "principle": "同一模型、同一框架，用边界 / 能力 / 技能区分。",
+  "model": {
+    "provider": "ollama",
+    "endpoint": "http://127.0.0.1:11434",
+    "name": "qwen2.5-coder:7b",
+    "fallback": "qwen2.5-coder:3b",
+    "temperature": 0.2
+  },
+  "agents": [
+    {
+      "id": "architect-blueprint",
+      "name": "应用架构师蓝图",
+      "gameName": "总指挥中心",
+      "role": "architect",
+      "boundary": "agents/architecture-blueprint.md",
+      "tools": ["notion.write", "map.read", "map.write"],
+      "skills": ["blueprint", "task-breakdown", "notion-backup"],
+      "nation": "未分配",
+      "color": "#c8a04a"
+    },
+    {
+      "id": "executor-engineer",
+      "name": "执行 Agent 开发工程师",
+      "gameName": "工程车队",
+      "role": "executor",
+      "boundary": "agents/executor-engineer.md",
+      "tools": ["map.write", "arsenal.dispatch"],
+      "skills": ["build", "deliver", "report"],
+      "nation": "未分配",
+      "color": "#4a8fc8"
+    },
+    {
+      "id": "arsenal-opencode",
+      "name": "opencode",
+      "gameName": "兵工厂",
+      "role": "arsenal",
+      "boundary": "agents/arsenal-opencode.md",
+      "tools": ["repo.read", "repo.write", "shell.run"],
+      "skills": ["coding"],
+      "nation": "未分配",
+      "color": "#7ad1a0"
+    },
+    {
+      "id": "arsenal-qwen-coder",
+      "name": "qwen coder",
+      "gameName": "兵工厂",
+      "role": "arsenal",
+      "boundary": "agents/arsenal-qwen-coder.md",
+      "tools": ["repo.read", "repo.write", "shell.run"],
+      "skills": ["coding"],
+      "nation": "未分配",
+      "color": "#d17a7a"
+    },
+    {
+      "id": "bridge-sync",
+      "name": "桥接塔",
+      "gameName": "双向同步",
+      "role": "bridge",
+      "boundary": "agents/bridge-sync.md",
+      "tools": ["map.read", "map.write", "fs.read", "fs.write"],
+      "skills": ["mapping"],
+      "nation": "未分配",
+      "color": "#9a7ad1"
+    }
+  ],
+  "nations": []
+}
