@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>开发基地 · DEV BASE COMMAND</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="led"></span>
+      <h1>开发基地 <em>DEV BASE COMMAND</em></h1>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="statItems">—</b><span>地图物件</span></div>
+      <div class="stat"><b id="statAgents">—</b><span>工程车队</span></div>
+      <div class="stat"><b id="statModel">—</b><span>模型</span></div>
+      <div class="stat"><b>本机</b><span>运行环境</span></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="viewport">
+      <canvas id="map"></canvas>
+      <div id="objectCard" class="objcard hidden"></div>
+      <div id="hintbar">点建筑看它是哪个工具。拖动平移，滚轮缩放。变色龙在地图中间等着。</div>
+      <div id="toast" class="toast"></div>
+    </section>
+
+    <aside id="sidebar">
+      <div class="npc-head">
+        <div class="portrait" id="portraitBox">
+          <img src="assets/img/chameleon.jpg" alt="变色龙半身照">
+          <span class="badge" id="modeBadge">NPC</span>
+        </div>
+        <div class="npc-info">
+          <h2>变色龙 <small id="modeName">讲解员</small></h2>
+          <div class="modes" id="modes"></div>
+          <p class="hint" id="modeHint">正在读取底座…</p>
+        </div>
+      </div>
+
+      <div class="chat" id="chat"></div>
+      <form class="composer" id="composer">
+        <input id="input" placeholder="问一句，或让变色龙动手" autocomplete="off">
+        <button type="submit">发送</button>
+      </form>
+
+      <div class="toolbox">
+        <div class="row">
+          <button id="btnList">刷新文件</button>
+          <span class="path" id="repoPath">—</span>
+        </div>
+        <ul class="files" id="files"></ul>
+        <div class="row">
+          <input id="cmd" placeholder="cmd 命令，例 dir" autocomplete="off">
+          <button id="btnRun">运行</button>
+        </div>
+        <pre class="out" id="out">等待命令。</pre>
+        <div class="row">
+          <input id="msg" placeholder="提交说明" autocomplete="off">
+          <button id="btnCommit">提交</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer id="bottombar">
+    <div class="legend" id="legend"></div>
+    <div class="hintline" id="status">载入中…</div>
+    <div class="minimap">
+      <canvas id="mini" width="180" height="120"></canvas>
+      <span>战场</span>
+    </div>
+  </footer>
+</div>
+<script src="buildings.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
