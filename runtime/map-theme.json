@@ -1,1 +1,39 @@
-PLACEHOLDER_MAP_THEME
+{
+  "schemaVersion": 1,
+  "status": "已确认",
+  "source": "默认国家队与建筑外观建议.md V2",
+  "notionDatabase": "431b6b21-facc-81cb-a826-fd4382403565",
+  "naming": { "format": "{externalTool} / {mapProp}", "parts": 2 },
+  "splitRule": { "sameFunctionThreshold": 0.7 },
+  "nations": [
+    { "id": "allied", "name": "盟军", "main": "#2F6FD0", "accent": "#9CC3F0", "dark": "#1B3F73", "style": "浅灰混凝土 + 蓝色玻璃，平顶圆角", "output": "现代前端、云原生" },
+    { "id": "soviet", "name": "苏军", "main": "#B23A2E", "accent": "#E8A08F", "dark": "#5E1D16", "style": "深灰钢 + 红色警示条，坡顶铆钉粗烟囱", "output": "本地部署、重后台" },
+    { "id": "yuri", "name": "尤里", "main": "#7A4FBF", "accent": "#C9A8F0", "dark": "#3A2260", "style": "暗紫金属 + 发光管线，圆顶尖塔", "output": "监控、日志、同步" },
+    { "id": "neutral", "name": "中立", "main": "#C8A04A", "accent": "#EAD9A8", "dark": "#6B5220", "style": "米黄石材 + 金色饰边，民用档案塔", "output": "蓝图、素材、成品、文档" }
+  ],
+  "items": [
+    { "id": "hq", "externalTool": "freebuff 工作台", "mapProp": "总指挥中心", "kind": "建筑", "nation": "中立", "color": "#C8A04A", "footprint": "3×3", "appearance": "HQ 主楼 + 雷达碟，金色旗杆，蓝图投影从屋顶射出" },
+    { "id": "barracks", "externalTool": "Vite", "mapProp": "兵营", "kind": "建筑", "nation": "盟军", "color": "#2F6FD0", "footprint": "2×3", "appearance": "兵营 + 蓝色旗，门口有集结光圈" },
+    { "id": "engineer-camp", "externalTool": "GitHub Actions", "mapProp": "工程师营地", "kind": "建筑", "nation": "盟军", "color": "#2F6FD0", "footprint": "3×2", "appearance": "圆顶营地 + 传送带，传送带循环转动" },
+    { "id": "war-factory", "externalTool": "Docker", "mapProp": "战车工厂", "kind": "建筑", "nation": "苏军", "color": "#B23A2E", "footprint": "4×3", "appearance": "厂房 + 烟囱 + 卷帘门，烟囱冒灰烟，门开时出箱体" },
+    { "id": "reactor", "externalTool": "Ollama", "mapProp": "核能反应堆", "kind": "建筑", "nation": "苏军", "color": "#B23A2E", "footprint": "3×3", "appearance": "反应堆 + 冷却塔，核心周期性脉冲发光" },
+    { "id": "tower", "externalTool": "Nginx", "mapProp": "塔防", "kind": "建筑", "nation": "苏军", "color": "#B23A2E", "footprint": "1×1", "appearance": "防御塔，炮口缓慢转向，受击时闪红" },
+    { "id": "radar", "externalTool": "Grafana", "mapProp": "雷达站", "kind": "建筑", "nation": "尤里", "color": "#7A4FBF", "footprint": "2×2", "appearance": "雷达站 + 旋转天线，扫描扇形光" },
+    { "id": "farm", "externalTool": "Markdown", "mapProp": "农田", "kind": "建筑", "nation": "中立", "color": "#C8A04A", "footprint": "3×3", "appearance": "田块 + 水车，作物按产出周期生长" },
+    { "id": "ore-warehouse", "externalTool": "Git", "mapProp": "矿石仓库", "kind": "建筑", "nation": "中立", "color": "#C8A04A", "footprint": "2×2", "appearance": "仓库 + 矿石堆，装卸臂上下摆动" },
+    { "id": "bridge", "externalTool": "bridge-sync", "mapProp": "双向桥接层", "kind": "建筑", "nation": "尤里", "color": "#7A4FBF", "footprint": "2×2", "appearance": "双塔 + 双向光弧，光弧来回流动表示同步方向" },
+    { "id": "land-tank", "externalTool": "Express", "mapProp": "陆军坦克", "kind": "兵种", "nation": "苏军", "color": "#B23A2E", "footprint": null, "appearance": "双履带重坦克，炮塔方正，行进有履带痕" },
+    { "id": "air-tank", "externalTool": "Fastify", "mapProp": "高空坦克", "kind": "兵种", "nation": "苏军", "color": "#B23A2E", "footprint": null, "appearance": "悬浮坦克，底部喷口发光，飞行高度略高" },
+    { "id": "submarine", "externalTool": "node-cron", "mapProp": "潜艇", "kind": "兵种", "nation": "苏军", "color": "#B23A2E", "footprint": null, "appearance": "潜艇，下潜时只露潜望镜与尾迹" },
+    { "id": "motorcycle", "externalTool": "React", "mapProp": "摩托车", "kind": "兵种", "nation": "盟军", "color": "#2F6FD0", "footprint": null, "appearance": "摩托 + 骑手，速度快，带短拖尾" },
+    { "id": "dog", "externalTool": "Vitest", "mapProp": "军犬", "kind": "兵种", "nation": "尤里", "color": "#7A4FBF", "footprint": null, "appearance": "巡逻犬 + 紫色项圈光点，沿路径来回" },
+    { "id": "suicide", "externalTool": "tsx", "mapProp": "敢死队", "kind": "兵种", "nation": "中立", "color": "#C8A04A", "footprint": null, "appearance": "单兵，背包带引线，执行后原地消失" },
+    { "id": "architect", "externalTool": "qwen2.5-coder:7b", "mapProp": "架构师", "kind": "Agent", "nation": "中立", "color": "#C8A04A", "footprint": null, "appearance": "金色军装，手持蓝图卷，头顶蓝图图标" },
+    { "id": "archivist", "externalTool": "Notion", "mapProp": "档案官", "kind": "Agent", "nation": "中立", "color": "#C8A04A", "footprint": null, "appearance": "档案官，抱着分段文件盒" },
+    { "id": "engineer-fleet", "externalTool": "freebuff 执行 Agent", "mapProp": "工程车队", "kind": "工程车队", "nation": "盟军", "color": "#2F6FD0", "footprint": null, "appearance": "蓝色工程车 + 吊臂，车顶有扳手标记" },
+    { "id": "arsenal-opencode", "externalTool": "opencode", "mapProp": "兵工厂", "kind": "工具", "nation": "盟军", "color": "#2F6FD0", "footprint": null, "appearance": "平顶 + 玻璃幕墙 + 屏幕墙，光标闪烁" },
+    { "id": "arsenal-qwen-coder", "externalTool": "qwen coder", "mapProp": "兵工厂", "kind": "工具", "nation": "苏军", "color": "#B23A2E", "footprint": null, "appearance": "坡顶 + 粗烟囱 + 本地机柜，指示灯常亮" },
+    { "id": "skill-badge", "externalTool": "SKILL.md", "mapProp": "技能徽章", "kind": "技能", "nation": "中立", "color": "#C8A04A", "footprint": null, "appearance": "建筑头顶技能徽章，图标随 skill 变化" },
+    { "id": "chameleon", "externalTool": "qwen2.5-coder:7b", "mapProp": "讲解员", "kind": "NPC", "nation": "尤里", "color": "#7A4FBF", "footprint": null, "appearance": "半身照立在建筑之间，身旁跟着聊天气泡；角色切换时皮肤颜色跟着变", "colorByMode": { "guide": "#7A4FBF", "engineer": "#2F6FD0", "fixer": "#B23A2E" } }
+  ]
+}
