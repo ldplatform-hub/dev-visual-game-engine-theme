@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开发基地 · DEV BASE COMMAND</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="led"></span>
+      <h1>开发基地 <em>DEV BASE COMMAND</em></h1>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="credits">5000</b><span>资金 CR</span></div>
+      <div class="stat"><b id="power">0 / 0</b><span>电力 POWER</span></div>
+      <div class="stat"><b id="stage">1 / 5</b><span>阶段 STAGE</span></div>
+      <div class="stat"><b id="army">0</b><span>待命兵力</span></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="viewport">
+      <canvas id="map"></canvas>
+      <div id="hintbar">左键选择建筑或放置工具。右键 / Esc 取消。建筑永久常驻，兵力为消耗品。</div>
+      <div id="toast" class="toast"></div>
+    </section>
+
+    <aside id="sidebar">
+      <div class="panel">
+        <h2>部署开发环境 <span>永久常驻</span></h2>
+        <div class="grid" id="build-grid"></div>
+      </div>
+
+      <div class="panel">
+        <h2>生产开发任务 <span>消耗品</span></h2>
+        <div class="grid" id="prod-grid"></div>
+        <div class="queue" id="queue"><div class="queue-empty">生产队列空闲</div></div>
+      </div>
+
+      <div class="panel">
+        <h2>待命部队 <span id="squad-power">战力 0</span></h2>
+        <div class="army-list" id="army-list"><div class="queue-empty">暂无部队</div></div>
+      </div>
+
+      <div class="panel log-panel">
+        <h2>战报</h2>
+        <ul id="log"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <footer id="bottombar">
+    <div class="mission">
+      <span class="tag">作战目标</span>
+      <strong id="mission-name">门户站点</strong>
+      <span id="mission-desc">敌方测试基地 · 攻陷后本阶段开发上线</span>
+    </div>
+    <div class="chance">
+      <span>胜算</span>
+      <div class="bar"><i id="chance-bar"></i></div>
+      <b id="chance-val">--</b>
+    </div>
+    <button id="attack-btn" disabled>出击 · 集结进攻</button>
+  </footer>
+</div>
+<script src="./game.js"></script>
+</body>
+</html>
