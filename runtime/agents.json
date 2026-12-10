@@ -1,5 +1,6 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
+  "status": "已确认",
   "principle": "同一模型、同一框架，用边界 / 能力 / 技能区分。",
   "model": {
     "provider": "ollama",
@@ -8,62 +9,100 @@
     "fallback": "qwen2.5-coder:3b",
     "temperature": 0.2
   },
+  "naming": {
+    "format": "{externalTool} / {mapProp}",
+    "parts": 2,
+    "rule": "第一段写外部工具名，第二段写地图道具名。不加第三段。"
+  },
+  "splitRule": {
+    "sameFunctionThreshold": 0.7,
+    "rule": "功能重合 >= 70% 才拆第二个国家、第二种颜色。建筑风格、颜色、出产内容一起变。"
+  },
+  "nations": [
+    { "id": "allied", "name": "盟军", "main": "#2F6FD0", "accent": "#9CC3F0", "dark": "#1B3F73" },
+    { "id": "soviet", "name": "苏军", "main": "#B23A2E", "accent": "#E8A08F", "dark": "#5E1D16" },
+    { "id": "yuri", "name": "尤里", "main": "#7A4FBF", "accent": "#C9A8F0", "dark": "#3A2260" },
+    { "id": "neutral", "name": "中立", "main": "#C8A04A", "accent": "#EAD9A8", "dark": "#6B5220" }
+  ],
   "agents": [
     {
       "id": "architect-blueprint",
       "name": "应用架构师蓝图",
-      "gameName": "总指挥中心",
+      "externalTool": "qwen2.5-coder:7b",
+      "gameName": "架构师",
       "role": "architect",
       "boundary": "agents/architecture-blueprint.md",
       "tools": ["notion.write", "map.read", "map.write"],
       "skills": ["blueprint", "task-breakdown", "notion-backup"],
-      "nation": "未分配",
-      "color": "#c8a04a"
+      "nation": "中立",
+      "nationId": "neutral",
+      "color": "#C8A04A"
     },
     {
       "id": "executor-engineer",
       "name": "执行 Agent 开发工程师",
+      "externalTool": "freebuff 执行 Agent",
       "gameName": "工程车队",
       "role": "executor",
       "boundary": "agents/executor-engineer.md",
       "tools": ["map.write", "arsenal.dispatch"],
       "skills": ["build", "deliver", "report"],
-      "nation": "未分配",
-      "color": "#4a8fc8"
+      "nation": "盟军",
+      "nationId": "allied",
+      "color": "#2F6FD0"
     },
     {
       "id": "arsenal-opencode",
       "name": "opencode",
+      "externalTool": "opencode",
       "gameName": "兵工厂",
       "role": "arsenal",
       "boundary": "agents/arsenal-opencode.md",
       "tools": ["repo.read", "repo.write", "shell.run"],
       "skills": ["coding"],
-      "nation": "未分配",
-      "color": "#7ad1a0"
+      "nation": "盟军",
+      "nationId": "allied",
+      "color": "#2F6FD0"
     },
     {
       "id": "arsenal-qwen-coder",
       "name": "qwen coder",
+      "externalTool": "qwen coder",
       "gameName": "兵工厂",
       "role": "arsenal",
       "boundary": "agents/arsenal-qwen-coder.md",
       "tools": ["repo.read", "repo.write", "shell.run"],
       "skills": ["coding"],
-      "nation": "未分配",
-      "color": "#d17a7a"
+      "nation": "苏军",
+      "nationId": "soviet",
+      "color": "#B23A2E"
     },
     {
       "id": "bridge-sync",
       "name": "桥接塔",
-      "gameName": "双向同步",
+      "externalTool": "bridge-sync",
+      "gameName": "双向桥接层",
       "role": "bridge",
       "boundary": "agents/bridge-sync.md",
       "tools": ["map.read", "map.write", "fs.read", "fs.write"],
       "skills": ["mapping"],
-      "nation": "未分配",
-      "color": "#9a7ad1"
+      "nation": "尤里",
+      "nationId": "yuri",
+      "color": "#7A4FBF"
+    },
+    {
+      "id": "chameleon",
+      "name": "变色龙",
+      "externalTool": "qwen2.5-coder:7b",
+      "gameName": "讲解员",
+      "role": "npc",
+      "boundary": "agents/chameleon-npc.md",
+      "tools": ["fs.read", "fs.write", "fs.list", "shell.run", "git.status", "git.commit", "map.read", "ollama.tags"],
+      "skills": ["guide", "engineer", "fixer"],
+      "modes": "runtime/roles.json",
+      "nation": "尤里",
+      "nationId": "yuri",
+      "color": "#7A4FBF"
     }
-  ],
-  "nations": []
+  ]
 }

@@ -6,6 +6,11 @@ const DEFAULT_MODEL = 'qwen2.5-coder:7b';
 
 /**
  * 以流式关闭的方式调用 /api/chat。
+ * @param {object} opts
+ * @param {Array<{role:string, content:string}>} opts.messages
+ * @param {string} [opts.model]
+ * @param {string} [opts.endpoint]
+ * @param {number} [opts.temperature]
  */
 async function chat({ messages, model = DEFAULT_MODEL, endpoint = DEFAULT_ENDPOINT, temperature = 0.2 }) {
   const res = await fetch(`${endpoint}/api/chat`, {
@@ -25,6 +30,8 @@ async function chat({ messages, model = DEFAULT_MODEL, endpoint = DEFAULT_ENDPOI
 /**
  * 用 agent 的边界提示词组装系统消息。
  * 同一模型，不同边界 —— 这就是区分 Agent 的唯一手段。
+ * @param {{boundaryText: string}} agent
+ * @param {string} userText
  */
 function buildMessages(agent, userText) {
   return [
