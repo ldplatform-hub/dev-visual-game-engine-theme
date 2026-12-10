@@ -1,6 +1,6 @@
 # 开发架构图 — 开发可视化游戏引擎
 
-本文件把第 1-10 段需求合成一张图。图为中文，分层从界面到本地模型。
+本文件把第 1–10 段需求合成一张图。图为中文，分层从界面到本地模型。
 
 ## 总览图
 
@@ -11,33 +11,39 @@ flowchart TD
         UI2["设置 · 物品清单表<br/>可旋转卡片 + 工具说明"]
         UI3["蓝图任务面板<br/>要几个兵种 · 还差几个"]
     end
+
     subgraph L2["② 双端桥接层（双向映射）"]
         BR["桥接塔 / 双向同步<br/>新增内容 → 另一端"]
         M1["地图对象 ↔ 工作台文件"]
         M2["技能 skill ↔ 建筑技能标记"]
     end
+
     subgraph L3["③ Agent 层（同模型 · 同框架 · 不同边界）"]
         A1["应用架构师蓝图 Agent<br/>沟通 → 蓝图 → 分段备份"]
         A2["执行 Agent 开发工程师<br/>按蓝图造建筑"]
         A3["兵工厂工具 Agent ×N<br/>每厂一个职责边界提示词"]
     end
+
     subgraph L4["④ 技能层 skill"]
         S1["前端 skill"]
         S2["后台 SaaS skill"]
         S3["打包 / 数据 skill"]
         S4["支付 / 客服 / 图片 / 脚本 skill"]
     end
+
     subgraph L5["⑤ 工具层（工具即建筑）"]
         T1["opencode / 兵工厂"]
         T2["qwen coder / 兵工厂"]
         T3["其他工具 · 国家队区分"]
     end
+
     subgraph L6["⑥ 底座层"]
         O1["Ollama 本地 API<br/>/api/chat · 无云依赖"]
         O2["freebuff 底座工作台<br/>正常开发环境"]
         N1["Notion 备份 + 集成库"]
         G1["GitHub 仓库<br/>开发可视化游戏引擎主题"]
     end
+
     UI1 --> BR
     UI2 --> BR
     UI3 --> A1
