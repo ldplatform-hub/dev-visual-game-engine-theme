@@ -1,4 +1,6 @@
-# 开发可视化游戏引擎主题
+# LDCode · 游戏引擎开发工作台
+
+LDCode 是产品名。底座仍是 freebuff 开源项目，不换底座。
 
 私人开发工作台。红警式地图即界面：建筑是开发工具与环境，兵种是开发任务，工程车队是 Agent。表面在玩游戏，实际在开发应用。
 
@@ -20,8 +22,10 @@
 ## 快速开始（Windows）
 
 1. 装 Node.js 18 或更新版本：https://nodejs.org
-2. 双击 `启动开发基地.bat`
+2. 双击 `启动LDCode.bat`（先跑 `node tools/bootstrap.js`，再起服务）
 3. 浏览器自动打开 http://127.0.0.1:3000
+
+也可以手动：`node tools/bootstrap.js` 再 `node runtime/server.js`。bootstrap 可重复跑，会补齐缺的部分；加 `--check` 只检查不写。
 
 模型可选。装了 Ollama 且拉了模型，变色龙就走真模型；没装就走离线讲解，界面不空。
 
@@ -36,11 +40,12 @@ ollama pull qwen2.5-coder:7b
 | --- | --- |
 | `index.html` / `app.css` / `app.js` | 等距地图界面：地形、兵种、工程车队、变色龙 NPC、镜头与交互 |
 | `buildings.js` | 10 栋建筑的外观：分层体积、坡屋顶、烟囱、雷达、发光核心、国旗 |
+| `tools/bootstrap.js` | 一键初始化：查 Node、建仓库、生成本机口令、查模型 |
 | `tools/snapshot.js` | 生成 `snapshot.html`：界面、数据、头像打成一个文件 |
 | `tools/preview-server.js` | 只读查看服务，只发快照页，没有接口 |
 | `验证报告.md` | 检测项、结果、没验证的部分 |
 | `runtime/server.js` | 本地底座服务器，零依赖 |
-| `runtime/freebuff.config.json` | 底座配置：本地仓库、Windows 命令、模型地址 |
+| `runtime/ldcode.config.json` | 底座配置：本地仓库、Windows 命令、模型地址 |
 | `runtime/roles.json` | 变色龙的三种角色与边界 |
 | `runtime/agents.json` | Agent 注册表（含变色龙） |
 | `runtime/map-theme.json` | 23 条地图物件：国家、颜色、占地、外观 |
@@ -52,9 +57,9 @@ ollama pull qwen2.5-coder:7b
 
 ## 接口
 
-服务器默认只监听 `127.0.0.1`，同网段的其他电脑连不上。要在局域网里临时看，启动前设环境变量 `FREEBUFF_HOST=0.0.0.0`。
+服务器默认只监听 `127.0.0.1`，同网段的其他电脑连不上。要在局域网里临时看，启动前设环境变量 `LDCODE_HOST=0.0.0.0`（旧名 `FREEBUFF_HOST` 仍认）。
 
-`POST /api/chat`、`POST /api/tool`、`GET /api/state` 要口令：请求头带 `X-Local-Token`。本机口令第一次启动时生成在 `runtime/.access-token`，不进 git；页面打开时自己取，不用手填。也认环境变量 `FREEBUFF_TOKEN`。
+`POST /api/chat`、`POST /api/tool`、`GET /api/state` 要口令：请求头带 `X-Local-Token`。本机口令第一次启动时生成在 `runtime/.access-token`，不进 git；页面打开时自己取，不用手填。也认环境变量 `LDCODE_TOKEN`（旧名 `FREEBUFF_TOKEN` 仍认）。
 
 | 路径 | 作用 | 要口令 |
 | --- | --- | --- |
@@ -74,7 +79,7 @@ ollama pull qwen2.5-coder:7b
 node tools/remote-password.js 我的长口令在这里
 ```
 
-2. 确认开关是开的：`runtime/freebuff.config.json` 里 `server.remoteAccess` 为 `true`（默认已开）。
+2. 确认开关是开的：`runtime/ldcode.config.json` 里 `server.remoteAccess` 为 `true`（默认已开）。
 
 3. 起底座，再用隧道把本机端口挂到外网（二选一）：
 
@@ -120,19 +125,19 @@ node tools/snapshot.js          # 生成 snapshot.html
 node tools/preview-server.js    # 只读查看服务，0.0.0.0:3000
 ```
 
-两个服务不能同时占 3000。要同时跑，把完整版改成 `FREEBUFF_PORT=3001 node runtime/server.js`。
+两个服务不能同时占 3000。要同时跑，把完整版改成 `LDCODE_PORT=3001 node runtime/server.js`。
 
 快照页只有地图和聊天记录，没有工具台，不能跑命令、不能写文件。
 
 ## 备份位置（Notion）
 
-不在代码仓库里。在 Notion 工作空间「LD Platform的工作空间」，父页是「V1」。
+不在代码仓库里。在 Notion 工作空间「LD Platform的工作空间」。
 
 | 内容 | 链接 |
 | --- | --- |
-| 需求页 V1（父页） | https://app.notion.com/p/V1-431b6b21facc81e9aafffbfe4bae4f03 |
-| 集成库「工具 ↔ 地图建筑 一一集成表」 | https://app.notion.com/p/431b6b21facc81cba826fd4382403565 |
-| 底座页 openrt / freebuff V1 | https://app.notion.com/p/openrt-freebuff-V1-431b6b21facc8166b291cd2032457b16 |
+| 需求页 LDCode V1（父页） | https://app.notion.com/p/LDCode-V1-431b6b21facc81e9aafffbfe4bae4f03 |
+| 集成库「LDCode 工具 ↔ 地图建筑 一一集成表」 | https://app.notion.com/p/431b6b21facc81cba826fd4382403565 |
+| 底座页 LDCode：openrt / freebuff（V1） | https://app.notion.com/p/LDCode-openrt-freebuff-V1-431b6b21facc8166b291cd2032457b16 |
 
 集成库的 ID 也写在 `runtime/map-theme.json` 的 `notionDatabase` 字段，代码读这里。
 
@@ -142,7 +147,7 @@ node tools/preview-server.js    # 只读查看服务，0.0.0.0:3000
 - 所有名称用双名称：`外部工具名 / 地图道具名`，例 `opencode / 兵工厂`。只写两段。
 - 国家只有 4 个颜色位。一个国家 = 一种颜色，管住该国全部工具和程序。
 - 只有功能重合 ≥ 70% 的工具才拆第二个国家、第二种颜色。
-- 两套环境互相桥接：图形化端 = openrt 地图，正常开发端 = freebuff 底座工作台。
+- 两个架构随时切换：游戏引擎模式 = 2D openrt 地图，鼠标点击建造；普通开发模式 = LDCode 面板（freebuff 底座），写代码、用 Agent。两端实时同步，不分主次。
 - 每栋建筑内部的 skill 映射到地图，显示为技能标记。
 - 架构师蓝图自带分段备份，同步到 Notion。
 
@@ -150,4 +155,4 @@ node tools/preview-server.js    # 只读查看服务，0.0.0.0:3000
 
 - openrt 地图渲染层，现在只有物件清单。
 - 双向桥接的实际同步代码。
-- 蓝图分段备份到 Notion。
+- 工作流执行器，`runtime/workflow.json` 目前只是步骤清单。
